@@ -1,0 +1,15 @@
+data_dir: "data"
+deploy_day: 153
+delay_days: 30          # D = 14, 30, or 60
+val_days: 30            # Validation window length
+c_fp: 50.0              # Update to your locked C_FP ($50 or $100)
+seeds: [42, 100, 2024, 777, 999]
+experiment_name: "ieee-cis-fraud-delay"
+
+model_params:
+  n_estimators: 2000
+  learning_rate: 0.05
+  num_leaves: 63
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
