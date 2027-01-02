@@ -1,4 +1,28 @@
+from dataclasses import dataclass
 import pandas as pd
+
+
+@dataclass
+class SplitBounds:
+    train_end: int
+    val_end: int
+    cal_end: int
+    deploy_day: int
+    delay_days: int
+
+
+def validate_no_future_labels(split: SplitBounds) -> None:
+    """
+    Raises AssertionError if ANY labeled split (train, val, or calibration)
+    uses transactions whose labels are not yet mature by deploy_day.
+    """
+    last_label_day = max(split.train_end, split.val_end, split.cal_end)
+    max_allowed_day = split.deploy_day - split.delay_days
+
+    assert last_label_day <= max_allowed_day, (
+        f"Label leakage detected! last_label_day={last_label_day} > "
+        f"deploy_day - delay_days ({split.deploy_day} - {split.delay_days} = {max_allowed_day})"
+    )
 
 
 def load_data(data_dir: str) -> pd.DataFrame:
